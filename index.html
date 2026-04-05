@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Sprint | Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">AS</div>
+                <h1>Academic Sprint</h1>
+            </div>
+
+            <div class="progress-container">
+                <svg class="progress-ring" width="120" height="120">
+                    <circle class="progress-ring__circle-bg" stroke="#1e293b" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" />
+                    <circle id="progressCircle" class="progress-ring__circle" stroke="#10b981" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" />
+                </svg>
+                <div class="progress-text">
+                    <span id="percent">0%</span>
+                    <p>Daily Goal</p>
+                </div>
+            </div>
+
+            <nav class="filters">
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="pending">Remaining</button>
+                <button class="filter-btn" data-filter="completed">Finished</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="header">
+                <div class="welcome">
+                    <h2>Manage Your Day</h2>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="input-box">
+                    <input type="text" id="taskInput" placeholder="Add assignment, lab, or meeting..." autocomplete="off">
+                    <button id="addBtn">Add Task</button>
+                </div>
+            </header>
+
+            <ul id="taskList" class="task-list"></ul>
+
+            <div class="footer-actions">
+                <span id="taskCount">0 tasks left</span>
+                <button id="clearBtn">Clear Completed</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

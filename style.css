@@ -1,0 +1,234 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #10b981;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    background: var(--card);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #334155;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.logo {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.brand h1 {
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+}
+
+.progress-container {
+    position: relative;
+    margin: 0 auto 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+    .progress-text span {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent);
+    }
+
+    .progress-text p {
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        text-transform: uppercase;
+    }
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+    .filter-btn.active {
+        background: #334155;
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    margin-bottom: 40px;
+}
+
+.welcome h2 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.welcome p {
+    color: var(--text-dim);
+    margin-bottom: 30px;
+}
+
+.input-box {
+    display: flex;
+    gap: 10px;
+    background: var(--card);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+    .input-box input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        outline: none;
+        font-size: 1rem;
+    }
+
+    .input-box button {
+        background: var(--accent);
+        border: none;
+        color: var(--bg);
+        padding: 10px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+/* Task List */
+.task-list {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.task-item {
+    background: var(--card);
+    padding: 18px 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+    .task-item:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-item input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: var(--text-dim);
+}
+
+.footer-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+#clearBtn {
+    background: transparent;
+    border: 1px solid #334155;
+    color: #ef4444;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #334155;
+    }
+
+    .content {
+        padding: 40px 20px;
+    }
+}
